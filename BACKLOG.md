@@ -1,0 +1,1 @@
+- [ ] .vibeshieldignore – let users ignore specific findings (by RuleId + file)

@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <File Path="BACKLOG.md" />
+    <Project Path="../../../../../../../../dev/VibeShield/src/VibeShield.App/VibeShield.App.csproj" />
+    <Project Path="../../../../../../../../dev/VibeShield/src/VibeShield.Cli/VibeShield.Cli.csproj" />
+    <Project Path="../../../../../../../../dev/VibeShield/src/VibeShield.Core/VibeShield.Core.csproj" />
+    <Project Path="../../../../../../../../dev/VibeShield/src/VibeShield.Reports/VibeShield.Reports.csproj" />
+    <Project Path="../../../../../../../../dev/VibeShield/src/VibeShield.Scanners/VibeShield.Scanners.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="../../../../../../../../dev/VibeShield/tests/VibeShield.Tests/VibeShield.Tests.csproj" />
+  </Folder>
+</Solution>
