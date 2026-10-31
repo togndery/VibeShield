@@ -1,12 +1,65 @@
-﻿<Window x:Class="VibeShield.App.MainWindow"
+<Window x:Class="VibeShield.App.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:VibeShield.App"
-        mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
+        xmlns:controls="clr-namespace:VibeShield.App.Controls"
+        xmlns:vm="clr-namespace:VibeShield.App.ViewModels"
+        xmlns:views="clr-namespace:VibeShield.App.Views"
+        Title="VIBE SCAN"
+        Width="1440" Height="900" MinWidth="1100" MinHeight="700"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None" ResizeMode="CanResize"
+        Background="{StaticResource BgBrush}"
+        StateChanged="OnStateChanged">
 
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="72" ResizeBorderThickness="6"
+                      GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False" />
+    </WindowChrome.WindowChrome>
+
+    <Window.CommandBindings>
+        <CommandBinding Command="{x:Static SystemCommands.MinimizeWindowCommand}" Executed="OnMinimize" />
+        <CommandBinding Command="{x:Static SystemCommands.MaximizeWindowCommand}" Executed="OnToggleMaximize" />
+        <CommandBinding Command="{x:Static SystemCommands.CloseWindowCommand}" Executed="OnClose" />
+    </Window.CommandBindings>
+
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type vm:DashboardViewModel}">
+            <views:DashboardView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:PlaceholderViewModel}">
+            <views:PlaceholderView />
+        </DataTemplate>
+    </Window.Resources>
+
+    <Grid x:Name="RootGrid">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="248" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Ambient glows -->
+        <Rectangle Grid.ColumnSpan="2" Fill="{StaticResource TopGlowBrush}" IsHitTestVisible="False" />
+        <Rectangle Grid.ColumnSpan="2" Fill="{StaticResource BottomGlowBrush}" IsHitTestVisible="False" />
+
+        <controls:Sidebar Grid.Column="0" />
+
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="72" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <controls:Header Grid.Row="0" />
+
+            <!-- Page content goes here (step 12c) -->
+            <ContentControl Grid.Row="1" Margin="30,24,30,30" Content="{Binding CurrentPage}"/>
+            <!--<Border Grid.Row="1" Style="{StaticResource Card}" Margin="30,24,30,30">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <TextBlock Text="Dashboard" Style="{StaticResource CardTitleText}" HorizontalAlignment="Center" />
+                    <TextBlock Text="Page content arrives in step 12c" Style="{StaticResource MutedText}"
+                               HorizontalAlignment="Center" Margin="0,6,0,0" />
+                </StackPanel>
+            </Border>-->
+        </Grid>
     </Grid>
 </Window>
