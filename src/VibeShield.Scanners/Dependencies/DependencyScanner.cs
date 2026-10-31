@@ -104,7 +104,9 @@ public sealed class DependencyScanner(OsvClient osv) : IScanner
                 : new("No fixed version has been published yet. Check the advisory for a workaround, or replace the package.",
                       "עדיין לא פורסמה גרסה מתוקנת. בדוק בדף החולשה אם יש מעקף, או החלף את החבילה."),
             Location = source,
-            Evidence = $"{package.Name}@{package.Version} · {vuln.Id}"
+            Evidence = $"{package.Name}@{package.Version} · {vuln.Id}",
+            Package = package.Name,
+            FixedVersion = fixedVersion
         };
     }
 

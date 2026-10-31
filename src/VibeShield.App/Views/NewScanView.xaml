@@ -1,0 +1,181 @@
+<UserControl x:Class="VibeShield.App.Views.NewScanView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <UserControl.Resources>
+        <!-- Small pill under each target -->
+        <Style x:Key="Chip" TargetType="Border">
+            <Setter Property="CornerRadius" Value="7" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="9,4" />
+            <Setter Property="Margin" Value="0,0,6,0" />
+            <Setter Property="BorderBrush" Value="#6610B981" />
+            <Setter Property="Background" Value="#1410B981" />
+        </Style>
+        <Style x:Key="ChipText" TargetType="TextBlock" BasedOn="{StaticResource TextBase}">
+            <Setter Property="FontSize" Value="10.5" />
+            <Setter Property="Foreground" Value="#34D399" />
+        </Style>
+        <Style x:Key="SoonChip" TargetType="Border" BasedOn="{StaticResource Chip}">
+            <Setter Property="BorderBrush" Value="{StaticResource StrokeBrush}" />
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
+        <!-- Icon tile on the left of each target card -->
+        <Style x:Key="TargetIcon" TargetType="Border">
+            <Setter Property="Width" Value="44" />
+            <Setter Property="Height" Value="44" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Background" Value="#1F22D3EE" />
+            <Setter Property="VerticalAlignment" Value="Top" />
+            <Setter Property="Margin" Value="0,0,16,0" />
+        </Style>
+        <Style x:Key="TargetGlyph" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="{StaticResource IconFont}" />
+            <Setter Property="FontSize" Value="19" />
+            <Setter Property="Foreground" Value="{StaticResource CyanBrush}" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <!-- One row in the scan summary -->
+        <Style x:Key="SummaryRow" TargetType="DockPanel">
+            <Setter Property="Margin" Value="0,0,0,12" />
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="360" />
+        </Grid.ColumnDefinitions>
+
+        <!-- ===== Left: targets ===== -->
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,0,20,0">
+            <StackPanel>
+                <TextBlock Text="What should we check?" Style="{StaticResource PageTitleText}" FontSize="22" />
+                <TextBlock Text="Pick a target. Every check is read-only and nothing is changed in your project."
+                           Style="{StaticResource MutedText}" FontSize="13" Margin="0,6,0,20" TextWrapping="Wrap" />
+
+                <!-- Project folder (active) -->
+                <Border Style="{StaticResource Card}" Padding="22,20" Margin="0,0,0,14"
+                        BorderBrush="#7322D3EE" Background="{StaticResource CardAccentBrush}">
+                    <DockPanel>
+                        <Border Style="{StaticResource TargetIcon}">
+                            <TextBlock Text="&#xE8B7;" Style="{StaticResource TargetGlyph}" />
+                        </Border>
+                        <StackPanel>
+                            <TextBlock Text="Project folder" Style="{StaticResource CardTitleText}" FontSize="14.5" />
+                            <TextBlock Style="{StaticResource MutedText}" TextWrapping="Wrap" Margin="0,4,0,12"
+                                       Text="Your app's source code on this computer. Finds leaked API keys, unsafe .env files and packages with known vulnerabilities." />
+                            <DockPanel>
+                                <Button DockPanel.Dock="Right" Content="Browse…" Style="{StaticResource GhostButton}"
+                                        Height="44" Margin="10,0,0,0" Command="{Binding BrowseCommand}" />
+                                <TextBox Style="{StaticResource InputBox}" Tag="C:\path\to\your-project"
+                                         Text="{Binding ProjectPath, UpdateSourceTrigger=PropertyChanged}"
+                                         AutomationProperties.Name="Project folder path" />
+                            </DockPanel>
+                            <WrapPanel Margin="0,12,0,0">
+                                <Border Style="{StaticResource Chip}"><TextBlock Text="✓ Secrets in code" Style="{StaticResource ChipText}" /></Border>
+                                <Border Style="{StaticResource Chip}"><TextBlock Text="✓ .env files" Style="{StaticResource ChipText}" /></Border>
+                                <Border Style="{StaticResource Chip}"><TextBlock Text="✓ Vulnerable packages" Style="{StaticResource ChipText}" /></Border>
+                            </WrapPanel>
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+
+                <!-- Live site (not built yet) -->
+                <Border Style="{StaticResource Card}" Padding="22,20" Margin="0,0,0,14" Opacity="0.55" IsEnabled="False">
+                    <DockPanel>
+                        <Border Style="{StaticResource TargetIcon}">
+                            <TextBlock Text="&#xE774;" Style="{StaticResource TargetGlyph}" />
+                        </Border>
+                        <StackPanel>
+                            <TextBlock Text="Live site" Style="{StaticResource CardTitleText}" FontSize="14.5" />
+                            <TextBlock Style="{StaticResource MutedText}" TextWrapping="Wrap" Margin="0,4,0,12"
+                                       Text="The deployed app as visitors see it. Checks HTTPS, security headers and files that should never be public, like /.env." />
+                            <TextBox Style="{StaticResource InputBox}" Tag="https://your-app.vercel.app" />
+                            <WrapPanel Margin="0,12,0,0">
+                                <Border Style="{StaticResource SoonChip}"><TextBlock Text="Coming soon" Style="{StaticResource CaptionText}" /></Border>
+                            </WrapPanel>
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+
+                <!-- Supabase (not built yet) -->
+                <Border Style="{StaticResource Card}" Padding="22,20" Opacity="0.55" IsEnabled="False">
+                    <DockPanel>
+                        <Border Style="{StaticResource TargetIcon}">
+                            <TextBlock Text="&#xE81E;" Style="{StaticResource TargetGlyph}" />
+                        </Border>
+                        <StackPanel>
+                            <TextBlock Text="Supabase project" Style="{StaticResource CardTitleText}" FontSize="14.5" />
+                            <TextBlock Style="{StaticResource MutedText}" TextWrapping="Wrap" Margin="0,4,0,12"
+                                       Text="Checks whether tables can be read without signing in (missing Row Level Security). Uses your public anon key only." />
+                            <UniformGrid Columns="2">
+                                <TextBox Style="{StaticResource InputBox}" Tag="https://xyz.supabase.co" Margin="0,0,5,0" />
+                                <TextBox Style="{StaticResource InputBox}" Tag="anon key" Margin="5,0,0,0" />
+                            </UniformGrid>
+                            <WrapPanel Margin="0,12,0,0">
+                                <Border Style="{StaticResource SoonChip}"><TextBlock Text="Coming soon" Style="{StaticResource CaptionText}" /></Border>
+                            </WrapPanel>
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- ===== Right: summary and start ===== -->
+        <StackPanel Grid.Column="1">
+            <Border Style="{StaticResource Card}" Padding="22">
+                <StackPanel>
+                    <TextBlock Text="Scan summary" Style="{StaticResource CardTitleText}" Margin="0,0,0,16" />
+
+                    <DockPanel Style="{StaticResource SummaryRow}">
+                        <TextBlock DockPanel.Dock="Right" Text="~5 sec" Style="{StaticResource CaptionText}" FontWeight="Normal" VerticalAlignment="Center" />
+                        <TextBlock Text="✓  Secrets in code" Style="{StaticResource BodyText}" />
+                    </DockPanel>
+                    <DockPanel Style="{StaticResource SummaryRow}">
+                        <TextBlock DockPanel.Dock="Right" Text="~1 sec" Style="{StaticResource CaptionText}" FontWeight="Normal" VerticalAlignment="Center" />
+                        <TextBlock Text="✓  .env files &amp; Git" Style="{StaticResource BodyText}" />
+                    </DockPanel>
+                    <DockPanel Style="{StaticResource SummaryRow}">
+                        <TextBlock DockPanel.Dock="Right" Text="needs internet" Style="{StaticResource CaptionText}" FontWeight="Normal" VerticalAlignment="Center" />
+                        <TextBlock Text="✓  Vulnerable packages" Style="{StaticResource BodyText}" />
+                    </DockPanel>
+                    <DockPanel Style="{StaticResource SummaryRow}">
+                        <TextBlock DockPanel.Dock="Right" Text="off" Style="{StaticResource CaptionText}" FontWeight="Normal" VerticalAlignment="Center" />
+                        <TextBlock Text="–  Live site" Style="{StaticResource MutedText}" FontSize="13" />
+                    </DockPanel>
+                    <DockPanel Style="{StaticResource SummaryRow}">
+                        <TextBlock DockPanel.Dock="Right" Text="off" Style="{StaticResource CaptionText}" FontWeight="Normal" VerticalAlignment="Center" />
+                        <TextBlock Text="–  Supabase" Style="{StaticResource MutedText}" FontSize="13" />
+                    </DockPanel>
+
+                    <CheckBox Style="{StaticResource CheckBoxStyle}" Margin="0,8,0,18"
+                              IsChecked="{Binding OwnershipConfirmed}">
+                        <TextBlock Text="I own this project, or I have permission to test it."
+                                   TextWrapping="Wrap" Foreground="{StaticResource TextBrush}" />
+                    </CheckBox>
+
+                    <Button Style="{StaticResource PrimaryButton}" Height="52" FontSize="14.5"
+                            Command="{Binding StartScanCommand}">
+                        <TextBlock>
+                            <Run Text="Start scan" />
+                            <Run Text="  →" />
+                        </TextBlock>
+                    </Button>
+
+                    <TextBlock Text="{Binding StatusText}" Style="{StaticResource MutedText}"
+                               TextWrapping="Wrap" Margin="0,14,0,0" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Padding="18,16" Margin="0,16,0,0">
+                <StackPanel>
+                    <TextBlock Text="What leaves this computer?" Style="{StaticResource BodyText}" FontSize="12" FontWeight="SemiBold" />
+                    <TextBlock Style="{StaticResource MutedText}" FontSize="11.5" TextWrapping="Wrap" Margin="0,4,0,0" LineHeight="18"
+                               Text="Only package names and versions, sent to OSV.dev to look up known vulnerabilities. Your code, keys and file paths stay here." />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </Grid>
+</UserControl>

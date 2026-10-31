@@ -34,18 +34,18 @@
             <!-- Navigation -->
             <StackPanel>
                 <TextBlock Text="SCAN" Style="{StaticResource NavSection}" />
-                <RadioButton Style="{StaticResource NavItem}" Content="New Scan" Tag="&#xE768;" IsChecked="True"
-                             Command="{Binding NavigateCommand}" CommandParameter="newscan" />
+                <RadioButton Style="{StaticResource NavItem}" Content="New Scan" Tag="&#xE768;"
+                             IsChecked="{Binding CurrentKey, Converter={StaticResource KeyToBool}, ConverterParameter=newscan}" />
                 <RadioButton Style="{StaticResource NavItem}" Content="Results" Tag="&#xE9D2;"
-                             Command="{Binding NavigateCommand}" CommandParameter="results" />
+                             IsChecked="{Binding CurrentKey, Converter={StaticResource KeyToBool}, ConverterParameter=results}" />
                 <RadioButton Style="{StaticResource NavItem}" Content="Findings" Tag="&#xEA18;"
-                             Command="{Binding NavigateCommand}" CommandParameter="findings" />
+                             IsChecked="{Binding CurrentKey, Converter={StaticResource KeyToBool}, ConverterParameter=findings}" />
 
                 <TextBlock Text="WORKSPACE" Style="{StaticResource NavSection}" />
                 <RadioButton Style="{StaticResource NavItem}" Content="Reports" Tag="&#xE8A5;"
-                             Command="{Binding NavigateCommand}" CommandParameter="reports" />
+                             IsChecked="{Binding CurrentKey, Converter={StaticResource KeyToBool}, ConverterParameter=reports}" />
                 <RadioButton Style="{StaticResource NavItem}" Content="Settings" Tag="&#xE713;"
-                             Command="{Binding NavigateCommand}" CommandParameter="settings" />
+                             IsChecked="{Binding CurrentKey, Converter={StaticResource KeyToBool}, ConverterParameter=settings}" />
             </StackPanel>
 
         </DockPanel>
