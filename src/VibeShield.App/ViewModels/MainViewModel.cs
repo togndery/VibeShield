@@ -17,11 +17,13 @@ public partial class MainViewModel : ObservableObject
         var engine = ScanEngine.CreateDefault(Http);
         var newScan = new NewScanViewModel(engine);
         var results = new ResultsViewModel();
+        var findings = new FindingsViewModel();
 
         // When a scan finishes, show its results.
         newScan.ScanCompleted += result =>
         {
             results.Load(result);
+            findings.Load(result);
             CurrentKey = "results";
         };
 
@@ -29,9 +31,7 @@ public partial class MainViewModel : ObservableObject
         {
             ["newscan"]  = newScan,
             ["results"]  = results,
-            ["findings"] = new PlaceholderViewModel("Findings", "Every issue found, with how to fix it"),
-            ["reports"]  = new PlaceholderViewModel("Reports", "Export PDF reports and see past scans"),
-            ["settings"] = new PlaceholderViewModel("Settings", "Language, privacy and scan options"),
+            ["findings"] = findings,
         };
 
         CurrentPage = _pages["newscan"];

@@ -40,12 +40,6 @@
                              IsChecked="{Binding CurrentKey, Converter={StaticResource KeyToBool}, ConverterParameter=results}" />
                 <RadioButton Style="{StaticResource NavItem}" Content="Findings" Tag="&#xEA18;"
                              IsChecked="{Binding CurrentKey, Converter={StaticResource KeyToBool}, ConverterParameter=findings}" />
-
-                <TextBlock Text="WORKSPACE" Style="{StaticResource NavSection}" />
-                <RadioButton Style="{StaticResource NavItem}" Content="Reports" Tag="&#xE8A5;"
-                             IsChecked="{Binding CurrentKey, Converter={StaticResource KeyToBool}, ConverterParameter=reports}" />
-                <RadioButton Style="{StaticResource NavItem}" Content="Settings" Tag="&#xE713;"
-                             IsChecked="{Binding CurrentKey, Converter={StaticResource KeyToBool}, ConverterParameter=settings}" />
             </StackPanel>
 
         </DockPanel>
