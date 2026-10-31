@@ -74,7 +74,7 @@ namespace VibeShield.Scanners.Secrets
                     Category = Category.Secrets,
                     Title = rule.Title,
                     Description = rule.Description,
-                    Fix = rule.fix,
+                    Fix = rule.Fix,
                     Location = $"{file}:{lineNumber}",
                     Evidence = SecretMasker.Mask(match.Value)
                 });

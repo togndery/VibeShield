@@ -30,7 +30,10 @@ public static class PdfReport
         string L(string en, string hebrew) => he ? hebrew : en;
 
         var findings = result.Findings.Where(f => f.Severity != Severity.Info).OrderBy(f => f.Severity).ToList();
-        var skipped = result.Findings.Where(f => f.Severity == Severity.Info).ToList();
+        // Info findings are of two kinds: "-000" means a check could not run; anything else
+        // (for example the API-surface list) is an informational note that DID run.
+        var notices = result.Findings.Where(f => f.Severity == Severity.Info && !f.RuleId.EndsWith("-000", StringComparison.Ordinal)).ToList();
+        var skipped = result.Findings.Where(f => f.Severity == Severity.Info && f.RuleId.EndsWith("-000", StringComparison.Ordinal)).ToList();
         var score = SecurityScore.Calculate(result.Findings);
 
         Document.Create(doc => doc.Page(page =>
@@ -133,6 +136,28 @@ public static class PdfReport
                     }
                 }
 
+                // Information (notes that ran successfully, e.g. the API surface list)
+                if (notices.Count > 0)
+                {
+                    col.Item().PaddingTop(6).Element(c => SectionTitle(c, L("Information", "מידע")));
+                    foreach (var f in notices)
+                    {
+                        col.Item().ShowEntire().BorderLeft(3).BorderColor("#0284C7").Background("#F8FAFC").Padding(10).Column(c =>
+                        {
+                            c.Spacing(3);
+                            c.Item().Text(f.Title.Get(lang)).SemiBold();
+                            c.Item().Text(f.Description.Get(lang));
+                            if (!string.IsNullOrEmpty(f.Evidence))
+                                c.Item().PaddingTop(2).Text(f.Evidence).FontFamily("Consolas").FontSize(8.5f).FontColor(Muted);
+                            c.Item().PaddingTop(2).Text(t =>
+                            {
+                                t.Span(L("Next step: ", "הצעד הבא: ")).SemiBold().FontColor(Brand);
+                                t.Span(f.Fix.Get(lang));
+                            });
+                        });
+                    }
+                }
+
                 // Checks that did not run
                 if (skipped.Count > 0 || result.FailedScanners.Count > 0)
                 {
@@ -204,11 +229,13 @@ public static class PdfReport
         (Category.Dependencies, false) => "Vulnerable packages",
         (Category.Database, false) => "Database",
         (Category.WebExposure, false) => "Live site",
+        (Category.Technology, false) => "Technology stack",
         (Category.Secrets, true) => "סודות בקוד",
         (Category.Configuration, true) => "קבצי .env והגדרות",
         (Category.Dependencies, true) => "חבילות עם חולשות",
         (Category.Database, true) => "מסד נתונים",
         (Category.WebExposure, true) => "האתר החי",
+        (Category.Technology, true) => "טכנולוגיות",
         _ => c.ToString()
     };
 }

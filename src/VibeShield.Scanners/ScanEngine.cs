@@ -2,15 +2,18 @@ using System.Diagnostics;
 using VibeShield.Core.Models;
 using VibeShield.Core.Scanning;
 using VibeShield.Scanners.Config;
+using VibeShield.Scanners.Database;
 using VibeShield.Scanners.Dependencies;
 using VibeShield.Scanners.Secrets;
+using VibeShield.Scanners.Stack;
+using VibeShield.Scanners.Web;
 
 namespace VibeShield.Scanners;
 
 public sealed class ScanEngine(IReadOnlyList<IScanner> scanners)
 {
     public static ScanEngine CreateDefault(HttpClient http) =>
-        new([new SecretsScanner(), new EnvFileScanner(), new DependencyScanner(new OsvClient(http))]);
+        new([new SecretsScanner(), new EnvFileScanner(), new DependencyScanner(new OsvClient(http)), new SupabaseScanner(http), new SiteScanner(http), new StackScanner(http), new LinkScanner(http)]);
 
     public async Task<ScanResult> RunAsync(
         ScanContext context, IProgress<ScanProgress>? progress, CancellationToken ct)

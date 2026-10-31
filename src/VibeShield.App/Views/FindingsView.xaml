@@ -34,7 +34,7 @@
                                  IsChecked="{Binding Filter, Converter={StaticResource KeyToBool}, ConverterParameter=medium}" />
                     <RadioButton Style="{StaticResource FilterChip}" Content="Low" Tag="{StaticResource LowBrush}"
                                  IsChecked="{Binding Filter, Converter={StaticResource KeyToBool}, ConverterParameter=low}" />
-                    <RadioButton Style="{StaticResource FilterChip}" Content="Skipped checks"
+                    <RadioButton Style="{StaticResource FilterChip}" Content="Info &amp; notes"
                                  IsChecked="{Binding Filter, Converter={StaticResource KeyToBool}, ConverterParameter=info}" />
                 </WrapPanel>
             </DockPanel>

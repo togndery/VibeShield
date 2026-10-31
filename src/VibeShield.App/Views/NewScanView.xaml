@@ -82,8 +82,8 @@
                     </DockPanel>
                 </Border>
 
-                <!-- Live site (not built yet) -->
-                <Border Style="{StaticResource Card}" Padding="22,20" Margin="0,0,0,14" Opacity="0.55" IsEnabled="False">
+                <!-- Live site -->
+                <Border Style="{StaticResource Card}" Padding="22,20" Margin="0,0,0,14">
                     <DockPanel>
                         <Border Style="{StaticResource TargetIcon}">
                             <TextBlock Text="&#xE774;" Style="{StaticResource TargetGlyph}" />
@@ -91,17 +91,23 @@
                         <StackPanel>
                             <TextBlock Text="Live site" Style="{StaticResource CardTitleText}" FontSize="14.5" />
                             <TextBlock Style="{StaticResource MutedText}" TextWrapping="Wrap" Margin="0,4,0,12"
-                                       Text="The deployed app as visitors see it. Checks HTTPS, security headers and files that should never be public, like /.env." />
-                            <TextBox Style="{StaticResource InputBox}" Tag="https://your-app.vercel.app" />
+                                       Text="The deployed app as visitors see it. Checks HTTPS, security headers, files that should never be public like /.env, and keys inside the JavaScript it ships." />
+                            <TextBox Style="{StaticResource InputBox}" Tag="https://your-app.vercel.app"
+                                     Text="{Binding SiteUrl, UpdateSourceTrigger=PropertyChanged}"
+                                     AutomationProperties.Name="Live site address" />
                             <WrapPanel Margin="0,12,0,0">
-                                <Border Style="{StaticResource SoonChip}"><TextBlock Text="Coming soon" Style="{StaticResource CaptionText}" /></Border>
+                                <Border Style="{StaticResource Chip}"><TextBlock Text="✓ HTTPS &amp; headers" Style="{StaticResource ChipText}" /></Border>
+                                <Border Style="{StaticResource Chip}"><TextBlock Text="✓ Exposed .env / .git" Style="{StaticResource ChipText}" /></Border>
+                                <Border Style="{StaticResource Chip}"><TextBlock Text="✓ Keys in JavaScript" Style="{StaticResource ChipText}" /></Border>
+                                <Border Style="{StaticResource Chip}"><TextBlock Text="✓ CORS &amp; API surface" Style="{StaticResource ChipText}" /></Border>
+                                <Border Style="{StaticResource Chip}"><TextBlock Text="✓ Read-only, about 15–40 requests" Style="{StaticResource ChipText}" /></Border>
                             </WrapPanel>
                         </StackPanel>
                     </DockPanel>
                 </Border>
 
-                <!-- Supabase (not built yet) -->
-                <Border Style="{StaticResource Card}" Padding="22,20" Opacity="0.55" IsEnabled="False">
+                <!-- Supabase -->
+                <Border Style="{StaticResource Card}" Padding="22,20">
                     <DockPanel>
                         <Border Style="{StaticResource TargetIcon}">
                             <TextBlock Text="&#xE81E;" Style="{StaticResource TargetGlyph}" />
@@ -109,13 +115,18 @@
                         <StackPanel>
                             <TextBlock Text="Supabase project" Style="{StaticResource CardTitleText}" FontSize="14.5" />
                             <TextBlock Style="{StaticResource MutedText}" TextWrapping="Wrap" Margin="0,4,0,12"
-                                       Text="Checks whether tables can be read without signing in (missing Row Level Security). Uses your public anon key only." />
+                                       Text="Checks which tables anyone can read without signing in (missing Row Level Security). Find both values in Supabase under Project Settings → API." />
                             <UniformGrid Columns="2">
-                                <TextBox Style="{StaticResource InputBox}" Tag="https://xyz.supabase.co" Margin="0,0,5,0" />
-                                <TextBox Style="{StaticResource InputBox}" Tag="anon key" Margin="5,0,0,0" />
+                                <TextBox Style="{StaticResource InputBox}" Tag="https://abcd1234.supabase.co" Margin="0,0,5,0"
+                                         Text="{Binding SupabaseUrl, UpdateSourceTrigger=PropertyChanged}"
+                                         AutomationProperties.Name="Supabase project URL" />
+                                <TextBox Style="{StaticResource InputBox}" Tag="anon / publishable key" Margin="5,0,0,0"
+                                         Text="{Binding SupabaseKey, UpdateSourceTrigger=PropertyChanged}"
+                                         AutomationProperties.Name="Supabase anon key" />
                             </UniformGrid>
                             <WrapPanel Margin="0,12,0,0">
-                                <Border Style="{StaticResource SoonChip}"><TextBlock Text="Coming soon" Style="{StaticResource CaptionText}" /></Border>
+                                <Border Style="{StaticResource Chip}"><TextBlock Text="✓ Read-only: only row counts, no data is downloaded" Style="{StaticResource ChipText}" /></Border>
+                                <Border Style="{StaticResource Chip}"><TextBlock Text="✓ Never use the service_role key here" Style="{StaticResource ChipText}" /></Border>
                             </WrapPanel>
                         </StackPanel>
                     </DockPanel>
@@ -142,12 +153,20 @@
                         <TextBlock Text="✓  Vulnerable packages" Style="{StaticResource BodyText}" />
                     </DockPanel>
                     <DockPanel Style="{StaticResource SummaryRow}">
-                        <TextBlock DockPanel.Dock="Right" Text="off" Style="{StaticResource CaptionText}" FontWeight="Normal" VerticalAlignment="Center" />
-                        <TextBlock Text="–  Live site" Style="{StaticResource MutedText}" FontSize="13" />
+                        <TextBlock DockPanel.Dock="Right" Style="{StaticResource CaptionText}" FontWeight="Normal" VerticalAlignment="Center"
+                                   Text="{Binding SiteEnabled, Converter={StaticResource OnOff}}" />
+                        <TextBlock Text="✓  Live site" Style="{StaticResource BodyText}"
+                                   Visibility="{Binding SiteEnabled, Converter={StaticResource BoolToVisible}}" />
+                        <TextBlock Text="–  Live site" Style="{StaticResource MutedText}" FontSize="13"
+                                   Visibility="{Binding SiteEnabled, Converter={StaticResource BoolToCollapsed}}" />
                     </DockPanel>
                     <DockPanel Style="{StaticResource SummaryRow}">
-                        <TextBlock DockPanel.Dock="Right" Text="off" Style="{StaticResource CaptionText}" FontWeight="Normal" VerticalAlignment="Center" />
-                        <TextBlock Text="–  Supabase" Style="{StaticResource MutedText}" FontSize="13" />
+                        <TextBlock DockPanel.Dock="Right" Style="{StaticResource CaptionText}" FontWeight="Normal" VerticalAlignment="Center"
+                                   Text="{Binding SupabaseEnabled, Converter={StaticResource OnOff}}" />
+                        <TextBlock Text="✓  Supabase access rules" Style="{StaticResource BodyText}"
+                                   Visibility="{Binding SupabaseEnabled, Converter={StaticResource BoolToVisible}}" />
+                        <TextBlock Text="–  Supabase" Style="{StaticResource MutedText}" FontSize="13"
+                                   Visibility="{Binding SupabaseEnabled, Converter={StaticResource BoolToCollapsed}}" />
                     </DockPanel>
 
                     <CheckBox Style="{StaticResource CheckBoxStyle}" Margin="0,8,0,18"
@@ -173,7 +192,7 @@
                 <StackPanel>
                     <TextBlock Text="What leaves this computer?" Style="{StaticResource BodyText}" FontSize="12" FontWeight="SemiBold" />
                     <TextBlock Style="{StaticResource MutedText}" FontSize="11.5" TextWrapping="Wrap" Margin="0,4,0,0" LineHeight="18"
-                               Text="Only package names and versions, sent to OSV.dev to look up known vulnerabilities. Your code, keys and file paths stay here." />
+                               Text="Package names and versions go to OSV.dev to look up known vulnerabilities. If you add a site or Supabase, read-only requests go only to those addresses. Your code and file paths stay here." />
                 </StackPanel>
             </Border>
         </StackPanel>

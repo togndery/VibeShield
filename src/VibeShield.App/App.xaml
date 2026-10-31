@@ -19,6 +19,7 @@
             <conv:BoolToVisibilityConverter x:Key="BoolToCollapsed" Invert="True" />
             <conv:SeverityToBrushConverter x:Key="SeverityToBrush" />
             <conv:KeyToBoolConverter x:Key="KeyToBool" />
+            <conv:BoolToTextConverter x:Key="OnOff" TrueText="on" FalseText="off" />
         </ResourceDictionary>
     </Application.Resources>
 </Application>

@@ -92,7 +92,7 @@ public partial class ResultsViewModel : PageViewModel
         foreach (var group in findings.Where(f => f.Severity != Severity.Info).GroupBy(f => f.Category))
             Categories.Add(new CategoryCount(CategoryName(group.Key), group.Count()));
 
-        var skipped = findings.Count(f => f.Severity == Severity.Info) + result.FailedScanners.Count;
+        var skipped = findings.Count(f => f.Severity == Severity.Info && f.RuleId.EndsWith("-000", StringComparison.Ordinal)) + result.FailedScanners.Count;
         Notice = skipped > 0
             ? $"{skipped} check(s) could not run. See Findings for details."
             : string.Empty;
@@ -109,6 +109,7 @@ public partial class ResultsViewModel : PageViewModel
         Category.Dependencies => "Vulnerable packages",
         Category.Database => "Database",
         Category.WebExposure => "Live site",
+        Category.Technology => "Technology",
         _ => category.ToString()
     };
 

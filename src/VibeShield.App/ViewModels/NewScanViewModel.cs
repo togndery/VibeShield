@@ -16,7 +16,10 @@ public partial class NewScanViewModel : PageViewModel
     {
         _engine = engine;
         ProjectPath = string.Empty;
-        StatusText = "Choose a folder and confirm ownership to start.";
+        SupabaseUrl = string.Empty;
+        SiteUrl = string.Empty;
+        SupabaseKey = string.Empty;
+        StatusText = "Choose at least one target and confirm ownership to start.";
     }
 
     public override string Title => "New Scan";
@@ -28,6 +31,39 @@ public partial class NewScanViewModel : PageViewModel
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(StartScanCommand))]
     public partial string ProjectPath { get; set; }
+
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(StartScanCommand))]
+    [NotifyPropertyChangedFor(nameof(SupabaseEnabled))]
+    public partial string SupabaseUrl { get; set; }
+
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(StartScanCommand))]
+    [NotifyPropertyChangedFor(nameof(SupabaseEnabled))]
+    public partial string SupabaseKey { get; set; }
+
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(StartScanCommand))]
+    [NotifyPropertyChangedFor(nameof(SiteEnabled))]
+    public partial string SiteUrl { get; set; }
+
+    public bool SiteEnabled => ParseSite(SiteUrl) is not null;
+
+    // Accepts "my-app.com" as well as "https://my-app.com".
+    private static Uri? ParseSite(string text)
+    {
+        var t = text.Trim();
+        if (t.Length == 0)
+            return null;
+        if (!t.Contains("://", StringComparison.Ordinal))
+            t = "https://" + t;
+        return Uri.TryCreate(t, UriKind.Absolute, out var u) && (u.Scheme == Uri.UriSchemeHttps || u.Scheme == Uri.UriSchemeHttp) && u.Host.Contains('.')
+            ? u
+            : null;
+    }
+
+    public bool SupabaseEnabled =>
+        !string.IsNullOrWhiteSpace(SupabaseUrl) && !string.IsNullOrWhiteSpace(SupabaseKey);
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(StartScanCommand))]
@@ -49,7 +85,7 @@ public partial class NewScanViewModel : PageViewModel
     }
 
     private bool CanStartScan() =>
-        !IsScanning && OwnershipConfirmed && Directory.Exists(ProjectPath);
+        !IsScanning && OwnershipConfirmed && (Directory.Exists(ProjectPath) || SupabaseEnabled || SiteEnabled);
 
     [RelayCommand(CanExecute = nameof(CanStartScan))]
     private async Task StartScanAsync()
@@ -57,7 +93,14 @@ public partial class NewScanViewModel : PageViewModel
         IsScanning = true;
         try
         {
-            var context = new ScanContext { ProjectPath = ProjectPath, OwnershipConfirmed = OwnershipConfirmed };
+            var context = new ScanContext
+            {
+                ProjectPath = Directory.Exists(ProjectPath) ? ProjectPath : null,
+                SiteUrl = ParseSite(SiteUrl),
+                SupabaseUrl = SupabaseEnabled ? SupabaseUrl.Trim() : null,
+                SupabaseAnonKey = SupabaseEnabled ? SupabaseKey.Trim() : null,
+                OwnershipConfirmed = OwnershipConfirmed
+            };
             var progress = new Progress<ScanProgress>(p =>
                 StatusText = $"Running {p.ScannerName.En} ({p.Index}/{p.Total})…");
 
