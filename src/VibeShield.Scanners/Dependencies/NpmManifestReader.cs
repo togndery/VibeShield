@@ -4,7 +4,7 @@ using System.Text.Json;
 
 namespace VibeShield.Scanners.Dependencies
 {
-    public record PackageRef (string name , string version);
+    public record PackageRef(string Name, string Version);
     public static class NpmManifestReader
     {
         private const string NodeModules = "node_modules/";
