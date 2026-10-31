@@ -1,6 +1,7 @@
-﻿using VibeShield.Core.Models;
+using VibeShield.Core.Models;
 using VibeShield.Core.Scanning;
 using VibeShield.Scanners.Config;
+using VibeShield.Scanners.Dependencies;
 using VibeShield.Scanners.Secrets;
 
 if (args.Length == 0 || !Directory.Exists(args[0]))
@@ -9,8 +10,15 @@ if (args.Length == 0 || !Directory.Exists(args[0]))
     return 1;
 }
 
+using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
+
 var context = new ScanContext { ProjectPath = args[0] };
-IScanner[] scanners = [new SecretsScanner(), new EnvFileScanner()];
+IScanner[] scanners =
+[
+    new SecretsScanner(),
+    new EnvFileScanner(),
+    new DependencyScanner(new OsvClient(http))
+];
 
 Console.WriteLine($"Scanning {context.ProjectPath} ...");
 var started = DateTime.Now;
@@ -36,6 +44,7 @@ foreach (var f in findings.OrderBy(f => f.Severity))
     Console.WriteLine($"[{f.Severity}] {f.RuleId} {f.Title.En}");
     Console.ResetColor();
     Console.WriteLine($"   {f.Location}   {f.Evidence}");
+    Console.WriteLine($"   Fix: {f.Fix.En}");
 }
 
 return findings.Any(f => f.Severity <= Severity.High) ? 2 : 0;

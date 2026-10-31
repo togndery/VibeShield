@@ -8,8 +8,8 @@ namespace VibeShield.Core.Models
     {
         Critical,
         High,
-        Meduim,
+        Medium,
         Low,
-        info
+        Info
     }
 }

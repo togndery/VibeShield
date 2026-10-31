@@ -160,7 +160,7 @@ public sealed class EnvFileScanner : IScanner
     private static Finding GitSkippedFinding(int exitCode) => new()
     {
         RuleId = "CFG-000",
-        Severity = Severity.info,
+        Severity = Severity.Info,
         Category = Category.Configuration,
         Title = new("Git checks were skipped",
                     "בדיקות Git לא רצו"),

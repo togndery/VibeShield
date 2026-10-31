@@ -1,4 +1,4 @@
-using VibeShield.Scanners.Dependencies;
+﻿using VibeShield.Scanners.Dependencies;
 
 namespace VibeShield.Tests;
 
@@ -56,3 +56,4 @@ public class NpmManifestReaderTests
         Assert.Equal(expected, NpmManifestReader.CleanVersion(range));
     }
 }
+
