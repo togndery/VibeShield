@@ -1,0 +1,16 @@
+<UserControl x:Class="VibeShield.App.Views.ResultsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Empty state until the scan engine is connected -->
+    <Border Style="{StaticResource Card}">
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+            <TextBlock Text="&#xEA18;" FontFamily="{StaticResource IconFont}" FontSize="36"
+                       Foreground="{StaticResource CyanBrush}" HorizontalAlignment="Center" />
+            <TextBlock Text="No scan results yet" Style="{StaticResource CardTitleText}" FontSize="18"
+                       HorizontalAlignment="Center" Margin="0,16,0,0" />
+            <TextBlock Text="Run a scan from New Scan and the results of that scan will show up here."
+                       Style="{StaticResource MutedText}" HorizontalAlignment="Center" Margin="0,6,0,0" />
+        </StackPanel>
+    </Border>
+</UserControl>

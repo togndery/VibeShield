@@ -9,7 +9,7 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
-        DataContext = new ViewModels.MainViewModel();
+        DataContext = new MainViewModel();
 
         var area = SystemParameters.WorkArea;
         Width = Math.Min(1440, area.Width - 40);

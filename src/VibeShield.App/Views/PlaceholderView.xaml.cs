@@ -1,26 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
-namespace VibeShield.App.Views
+namespace VibeShield.App.Views;
+
+public partial class PlaceholderView : UserControl
 {
-    /// <summary>
-    /// Interaction logic for PlaceholderView.xaml
-    /// </summary>
-    public partial class PlaceholderView : UserControl
+    public PlaceholderView()
     {
-        public PlaceholderView()
-        {
-            InitializeComponent();
-        }
+        InitializeComponent();
     }
 }

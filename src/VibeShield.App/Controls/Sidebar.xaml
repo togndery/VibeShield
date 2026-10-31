@@ -33,19 +33,19 @@
 
             <!-- Navigation -->
             <StackPanel>
-                <TextBlock Text="OVERVIEW" Style="{StaticResource NavSection}" />
-                <RadioButton Style="{StaticResource NavItem}" Content="Dashboard" Command="{Binding NavigateCommand}" CommandParameter="dashboard"  Tag="&#xE80F;" IsChecked="True" />
-                <RadioButton Style="{StaticResource NavItem}" Command="{Binding NavigateCommand}" CommandParameter="scanner"  Content="Website Scanner" Tag="&#xE721;" />
-                <RadioButton Style="{StaticResource NavItem}" Command="{Binding NavigateCommand}" CommandParameter="vulns" Content="Vulnerability Center" Tag="&#xEA18;" />
-
-                <TextBlock Text="INTELLIGENCE" Style="{StaticResource NavSection}" />
-                <RadioButton Style="{StaticResource NavItem}" Command="{Binding NavigateCommand}" CommandParameter="tech" Content="Technology Intel" Tag="&#xE81E;" />
-                <RadioButton Style="{StaticResource NavItem}" Command="{Binding NavigateCommand}" CommandParameter="performance" Content="Performance" Tag="&#xE945;" />
-                <RadioButton Style="{StaticResource NavItem}" Command="{Binding NavigateCommand}" CommandParameter="seo" Content="SEO Intelligence" Tag="&#xE9D2;" />
+                <TextBlock Text="SCAN" Style="{StaticResource NavSection}" />
+                <RadioButton Style="{StaticResource NavItem}" Content="New Scan" Tag="&#xE768;" IsChecked="True"
+                             Command="{Binding NavigateCommand}" CommandParameter="newscan" />
+                <RadioButton Style="{StaticResource NavItem}" Content="Results" Tag="&#xE9D2;"
+                             Command="{Binding NavigateCommand}" CommandParameter="results" />
+                <RadioButton Style="{StaticResource NavItem}" Content="Findings" Tag="&#xEA18;"
+                             Command="{Binding NavigateCommand}" CommandParameter="findings" />
 
                 <TextBlock Text="WORKSPACE" Style="{StaticResource NavSection}" />
-                <RadioButton Style="{StaticResource NavItem}" Command="{Binding NavigateCommand}" CommandParameter="history" Content="History &amp; Reports" Tag="&#xE81C;" />
-                <RadioButton Style="{StaticResource NavItem}" Command="{Binding NavigateCommand}" CommandParameter="settings" Content="Settings" Tag="&#xE713;" />
+                <RadioButton Style="{StaticResource NavItem}" Content="Reports" Tag="&#xE8A5;"
+                             Command="{Binding NavigateCommand}" CommandParameter="reports" />
+                <RadioButton Style="{StaticResource NavItem}" Content="Settings" Tag="&#xE713;"
+                             Command="{Binding NavigateCommand}" CommandParameter="settings" />
             </StackPanel>
 
         </DockPanel>

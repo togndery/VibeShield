@@ -23,8 +23,8 @@
     </Window.CommandBindings>
 
     <Window.Resources>
-        <DataTemplate DataType="{x:Type vm:DashboardViewModel}">
-            <views:DashboardView/>
+        <DataTemplate DataType="{x:Type vm:ResultsViewModel}">
+            <views:ResultsView />
         </DataTemplate>
         <DataTemplate DataType="{x:Type vm:PlaceholderViewModel}">
             <views:PlaceholderView />
@@ -51,15 +51,8 @@
 
             <controls:Header Grid.Row="0" />
 
-            <!-- Page content goes here (step 12c) -->
-            <ContentControl Grid.Row="1" Margin="30,24,30,30" Content="{Binding CurrentPage}"/>
-            <!--<Border Grid.Row="1" Style="{StaticResource Card}" Margin="30,24,30,30">
-                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                    <TextBlock Text="Dashboard" Style="{StaticResource CardTitleText}" HorizontalAlignment="Center" />
-                    <TextBlock Text="Page content arrives in step 12c" Style="{StaticResource MutedText}"
-                               HorizontalAlignment="Center" Margin="0,6,0,0" />
-                </StackPanel>
-            </Border>-->
+            <!-- Current page, picked by DataTemplate -->
+            <ContentControl Grid.Row="1" Margin="30,24,30,30" Content="{Binding CurrentPage}" />
         </Grid>
     </Grid>
 </Window>
