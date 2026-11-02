@@ -1,11 +1,12 @@
 using System.Collections.Concurrent;
+using System.Text.RegularExpressions;
 using System.Text.Json;
 using VibeShield.Core.Models;
 using VibeShield.Core.Scanning;
 
 namespace VibeShield.Scanners.Dependencies;
 
-public sealed class DependencyScanner(OsvClient osv) : IScanner
+public sealed partial class DependencyScanner(OsvClient osv) : IScanner
 {
     private const int MaxParallelRequests = 5;
 
@@ -62,6 +63,36 @@ public sealed class DependencyScanner(OsvClient osv) : IScanner
         }
     }
 
+    // The advisory's human description, cleaned up from markdown and trimmed.
+    private static string Explain(OsvVulnerability vuln)
+    {
+        var text = !string.IsNullOrWhiteSpace(vuln.Details) ? vuln.Details! : vuln.Summary;
+        if (string.IsNullOrWhiteSpace(text))
+            return "This package version has a known security advisory.";
+
+        // Turn "[text](url)" into "text", drop markdown headings/emphasis, collapse whitespace.
+        text = MarkdownLink().Replace(text, "$1");
+        text = text.Replace("`", "").Replace("#", "").Replace("*", "").Replace(">", "");
+        text = WhiteSpace().Replace(text, " ").Trim();
+
+        const int max = 500;
+        if (text.Length > max)
+        {
+            var cut = text.LastIndexOf(' ', max);
+            text = text[..(cut > 200 ? cut : max)].TrimEnd() + "…";
+        }
+
+        if (text.Length > 0 && !".!?…".Contains(text[^1]))
+            text += ".";
+        return text;
+    }
+
+    [GeneratedRegex(@"\[([^\]]+)\]\([^)]+\)", RegexOptions.None, 100)]
+    private static partial Regex MarkdownLink();
+
+    [GeneratedRegex(@"\s+", RegexOptions.None, 100)]
+    private static partial Regex WhiteSpace();
+
     public static Severity MapSeverity(string? osvSeverity) => osvSeverity?.ToUpperInvariant() switch
     {
         "CRITICAL" => Severity.Critical,
@@ -86,18 +117,24 @@ public sealed class DependencyScanner(OsvClient osv) : IScanner
         var link = $"https://osv.dev/vulnerability/{vuln.Id}";
         var isEstimate = source == "package.json";
 
+        // What the weakness actually is: the advisory's own description, plus the CVE id to look it up.
+        var what = Explain(vuln);
+        var cve = (vuln.Aliases ?? []).FirstOrDefault(a => a.StartsWith("CVE-", StringComparison.OrdinalIgnoreCase));
+        var reference = cve is not null ? $"{vuln.Id}, {cve}" : vuln.Id;
+
+        var estimateEn = isEstimate ? " (The version was estimated from package.json; run npm install to create package-lock.json for an exact result.)" : "";
+        var estimateHe = isEstimate ? " (הגרסה הוערכה מתוך package.json; הרץ npm install כדי ליצור package-lock.json ולקבל תוצאה מדויקת.)" : "";
+
         return new Finding
         {
             RuleId = "DEP-001",
             Severity = MapSeverity(vuln.DatabaseSpecific?.Severity),
             Category = Category.Dependencies,
-            Title = new($"Vulnerable package: {package.Name}",
-                        $"חבילה עם חולשה ידועה: {package.Name}"),
+            Title = new($"{package.Name} {package.Version}: {summary}",
+                        $"{package.Name} {package.Version}: {summary}"),
             Description = new(
-                $"{summary} ({vuln.Id}). Details: {link}"
-                    + (isEstimate ? " The version was estimated from package.json. Run npm install to create package-lock.json for exact results." : ""),
-                $"{summary} ({vuln.Id}). פרטים: {link}"
-                    + (isEstimate ? " הגרסה הוערכה מתוך package.json. הרץ npm install כדי ליצור package-lock.json ולקבל תוצאה מדויקת." : "")),
+                $"What it is: {what} Reference: {reference}. Full details: {link}" + estimateEn,
+                $"מהי החולשה: {what} מזהה: {reference}. פרטים מלאים: {link}" + estimateHe),
             Fix = fixedVersion is not null
                 ? new($"Upgrade to version {fixedVersion} or later: npm install {package.Name}@{fixedVersion}",
                       $"עדכן לגרסה {fixedVersion} ומעלה: npm install {package.Name}@{fixedVersion}")

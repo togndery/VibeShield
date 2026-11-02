@@ -13,6 +13,7 @@ public record OsvVulnRef(string Id);
 public record OsvVulnerability(
     string Id,
     string? Summary,
+    string? Details,
     List<string>? Aliases,
     [property: JsonPropertyName("database_specific")] OsvDatabaseSpecific? DatabaseSpecific,
     List<OsvAffected>? Affected);

@@ -13,7 +13,7 @@ namespace VibeShield.Scanners;
 public sealed class ScanEngine(IReadOnlyList<IScanner> scanners)
 {
     public static ScanEngine CreateDefault(HttpClient http) =>
-        new([new SecretsScanner(), new EnvFileScanner(), new DependencyScanner(new OsvClient(http)), new SupabaseScanner(http), new SiteScanner(http), new StackScanner(http), new LinkScanner(http)]);
+        new([new SecretsScanner(), new GitHistoryScanner(), new EnvFileScanner(), new DependencyScanner(new OsvClient(http)), new SupabaseScanner(http), new SiteScanner(http), new StackScanner(http), new LinkScanner(http)]);
 
     public async Task<ScanResult> RunAsync(
         ScanContext context, IProgress<ScanProgress>? progress, CancellationToken ct)
