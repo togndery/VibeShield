@@ -33,6 +33,13 @@ public partial class MainViewModel : ObservableObject
         // Ignoring a finding on the Findings page updates the score and counts on Results.
         _findings.IgnoreChanged += ApplyIgnores;
 
+        // Clicking a severity count on Results opens the Findings page filtered to it.
+        _results.SeverityChosen += severity =>
+        {
+            _findings.Filter = severity;
+            CurrentKey = "findings";
+        };
+
         _pages = new()
         {
             ["newscan"]  = newScan,

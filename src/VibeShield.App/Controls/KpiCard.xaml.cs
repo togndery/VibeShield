@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Windows;
@@ -90,6 +90,28 @@ namespace VibeShield.App.Controls
 
 
 
+
+
+        // Optional: makes the card clickable (used on the Results page to filter findings).
+        public System.Windows.Input.ICommand? Command
+        {
+            get => (System.Windows.Input.ICommand?)GetValue(CommandProperty);
+            set => SetValue(CommandProperty, value);
+        }
+
+        public static readonly DependencyProperty CommandProperty =
+            DependencyProperty.Register(nameof(Command), typeof(System.Windows.Input.ICommand), typeof(KpiCard),
+                new PropertyMetadata(null));
+
+        public object? CommandParameter
+        {
+            get => GetValue(CommandParameterProperty);
+            set => SetValue(CommandParameterProperty, value);
+        }
+
+        public static readonly DependencyProperty CommandParameterProperty =
+            DependencyProperty.Register(nameof(CommandParameter), typeof(object), typeof(KpiCard),
+                new PropertyMetadata(null));
 
     }
 }

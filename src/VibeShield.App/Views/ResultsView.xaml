@@ -47,12 +47,16 @@
 
                 <UniformGrid Grid.Column="1" Columns="4">
                     <controls:KpiCard Margin="0,0,9,0" Label="Critical" Value="{Binding Critical}" Trend="Fix now"
+                                      Command="{Binding ShowSeverityCommand}" CommandParameter="critical"
                                       Icon="&#xEA39;" AccentBrush="{StaticResource CriticalBrush}" />
                     <controls:KpiCard Margin="9,0,9,0" Label="High" Value="{Binding High}" Trend="Fix soon"
+                                      Command="{Binding ShowSeverityCommand}" CommandParameter="high"
                                       Icon="&#xE7BA;" AccentBrush="{StaticResource HighBrush}" />
                     <controls:KpiCard Margin="9,0,9,0" Label="Medium" Value="{Binding Medium}" Trend="Plan a fix"
+                                      Command="{Binding ShowSeverityCommand}" CommandParameter="medium"
                                       Icon="&#xE946;" AccentBrush="{StaticResource MediumBrush}" />
                     <controls:KpiCard Margin="9,0,0,0" Label="Low" Value="{Binding Low}" Trend="Low risk"
+                                      Command="{Binding ShowSeverityCommand}" CommandParameter="low"
                                       Icon="&#xE73E;" AccentBrush="{StaticResource LowBrush}" />
                 </UniformGrid>
             </Grid>

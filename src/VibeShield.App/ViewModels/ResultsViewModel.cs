@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using System.Diagnostics;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using CommunityToolkit.Mvvm.Input;
 using Microsoft.Win32;
 using VibeShield.Core.Models;
 using VibeShield.Core.Reporting;
@@ -21,6 +22,12 @@ public partial class ResultsViewModel : PageViewModel
         ScoreLabel = string.Empty;
         Notice = string.Empty;
     }
+
+    // Raised when the user clicks a severity count card, to open the Findings page filtered to it.
+    public event Action<string>? SeverityChosen;
+
+    [RelayCommand]
+    private void ShowSeverity(string severity) => SeverityChosen?.Invoke(severity);
 
     public override string Title => "Results";
 
