@@ -4,7 +4,7 @@
         xmlns:controls="clr-namespace:VibeShield.App.Controls"
         xmlns:vm="clr-namespace:VibeShield.App.ViewModels"
         xmlns:views="clr-namespace:VibeShield.App.Views"
-        Title="SENTINEL"
+        Title="SENTINEL" Icon="app.ico"
         Width="1440" Height="900" MinWidth="1100" MinHeight="700"
         WindowStartupLocation="CenterScreen"
         WindowStyle="None" ResizeMode="CanResize"

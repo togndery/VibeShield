@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
     <ProjectReference Include="..\VibeShield.Core\VibeShield.Core.csproj" />
@@ -10,12 +10,33 @@
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- App/window icon, embedded as a WPF resource so Window Icon="app.ico" resolves too. -->
+    <Resource Include="app.ico" />
+  </ItemGroup>
+
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
+
+    <!-- Branding shown on the .exe (Properties → Details) and the taskbar icon. -->
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <AssemblyTitle>SENTINEL</AssemblyTitle>
+    <Product>SENTINEL</Product>
+    <Description>SENTINEL — local, read-only security scanner</Description>
+    <Company>SENTINEL</Company>
+    <Version>0.1.0</Version>
+    <FileVersion>0.1.0.0</FileVersion>
+    <InformationalVersion>0.1.0</InformationalVersion>
+
+    <!-- Publish settings: only take effect during `dotnet publish`, harmless for build/run. -->
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <DebugType>embedded</DebugType>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
   </PropertyGroup>
 
 </Project>
