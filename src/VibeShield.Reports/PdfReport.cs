@@ -19,7 +19,7 @@ public static class PdfReport
         // Free for individuals and companies under USD 1M annual revenue.
         QuestPDF.Settings.License = LicenseType.Community;
 
-        // VIBE SCAN is a Windows-only desktop app, so Segoe UI (with Hebrew) and Consolas
+        // SENTINEL is a Windows-only desktop app, so Segoe UI (with Hebrew) and Consolas
         // are always installed. QuestPDF 2026.9+ ignores system fonts unless told otherwise.
         QuestPDF.Settings.UseSystemFonts = true;
     }
@@ -50,7 +50,7 @@ public static class PdfReport
             {
                 row.RelativeItem().Column(col =>
                 {
-                    col.Item().Text("VIBE SCAN").FontSize(9).Bold().FontColor(Brand).LetterSpacing(0.2f);
+                    col.Item().Text("SENTINEL").FontSize(9).Bold().FontColor(Brand).LetterSpacing(0.2f);
                     col.Item().Text(L("Security report", "דוח אבטחה")).FontSize(22).Bold();
                     col.Item().PaddingTop(4).Text(result.Context.ProjectPath ?? "").FontFamily("Consolas").FontSize(9).FontColor(Muted);
                     col.Item().Text($"{result.StartedAt:yyyy-MM-dd HH:mm} · {result.Duration.TotalSeconds:F1}s").FontSize(9).FontColor(Muted);
@@ -180,7 +180,7 @@ public static class PdfReport
             page.Footer().AlignCenter().Text(t =>
             {
                 t.DefaultTextStyle(s => s.FontSize(8).FontColor(Muted));
-                t.Span(L("Generated locally by VIBE SCAN · Page ", "נוצר מקומית ע\"י VIBE SCAN · עמוד "));
+                t.Span(L("Generated locally by SENTINEL · Page ", "נוצר מקומית ע\"י SENTINEL · עמוד "));
                 t.CurrentPageNumber();
                 t.Span(" / ");
                 t.TotalPages();

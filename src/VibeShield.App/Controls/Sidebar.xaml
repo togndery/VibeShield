@@ -17,7 +17,7 @@
                                HorizontalAlignment="Center" VerticalAlignment="Center" />
                 </Border>
                 <StackPanel Margin="11,0,0,0" VerticalAlignment="Center">
-                    <TextBlock Text="VIBE SCAN" Style="{StaticResource TextBase}" FontSize="15" FontWeight="Bold" />
+                    <TextBlock Text="SENTINEL" Style="{StaticResource TextBase}" FontSize="15" FontWeight="Bold" />
                     <TextBlock Text="Security Intelligence" Style="{StaticResource CaptionText}" FontWeight="Normal" Margin="0,2,0,0" />
                 </StackPanel>
             </StackPanel>
