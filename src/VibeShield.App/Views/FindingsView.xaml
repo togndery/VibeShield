@@ -36,11 +36,13 @@
                                  IsChecked="{Binding Filter, Converter={StaticResource KeyToBool}, ConverterParameter=low}" />
                     <RadioButton Style="{StaticResource FilterChip}" Content="Info &amp; notes"
                                  IsChecked="{Binding Filter, Converter={StaticResource KeyToBool}, ConverterParameter=info}" />
+                    <RadioButton Style="{StaticResource FilterChip}" Content="Ignored"
+                                 IsChecked="{Binding Filter, Converter={StaticResource KeyToBool}, ConverterParameter=ignored}" />
                 </WrapPanel>
             </DockPanel>
 
             <!-- Nothing matches this filter -->
-            <TextBlock DockPanel.Dock="Top" Text="No findings at this level."
+            <TextBlock DockPanel.Dock="Top" Text="Nothing here."
                        Style="{StaticResource MutedText}" FontSize="13" Margin="0,8,0,0"
                        Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVisible}}" />
 
@@ -48,33 +50,43 @@
                 <ItemsControl ItemsSource="{Binding Items}">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                            <Border Style="{StaticResource Card}" Margin="0,0,0,12" Padding="18,16"
+                            <Border Margin="0,0,0,12" Padding="18,16" CornerRadius="16"
+                                    Background="{StaticResource SurfaceBrush}"
                                     BorderThickness="3,1,1,1"
-                                    BorderBrush="{Binding Severity, Converter={StaticResource SeverityToBrush}}">
+                                    BorderBrush="{Binding Finding.Severity, Converter={StaticResource SeverityToBrush}}">
+                                <Border.Style>
+                                    <Style TargetType="Border">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsIgnored}" Value="True">
+                                                <Setter Property="Opacity" Value="0.5" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Border.Style>
                                 <StackPanel>
                                     <!-- Title row -->
                                     <DockPanel>
                                         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Top">
-                                            <TextBlock Text="{Binding RuleId}" Style="{StaticResource CaptionText}"
+                                            <TextBlock Text="{Binding Finding.RuleId}" Style="{StaticResource CaptionText}"
                                                        FontWeight="Normal" VerticalAlignment="Center" Margin="0,0,10,0" />
                                             <Border CornerRadius="5" BorderThickness="1" Padding="7,1"
-                                                    BorderBrush="{Binding Severity, Converter={StaticResource SeverityToBrush}}">
-                                                <TextBlock Text="{Binding Severity}" FontSize="10" FontWeight="SemiBold"
-                                                           Foreground="{Binding Severity, Converter={StaticResource SeverityToBrush}}" />
+                                                    BorderBrush="{Binding Finding.Severity, Converter={StaticResource SeverityToBrush}}">
+                                                <TextBlock Text="{Binding Finding.Severity}" FontSize="10" FontWeight="SemiBold"
+                                                           Foreground="{Binding Finding.Severity, Converter={StaticResource SeverityToBrush}}" />
                                             </Border>
                                         </StackPanel>
-                                        <TextBlock Text="{Binding Title.En}" Style="{StaticResource CardTitleText}"
+                                        <TextBlock Text="{Binding Finding.Title.En}" Style="{StaticResource CardTitleText}"
                                                    TextWrapping="Wrap" Margin="0,0,12,0" />
                                     </DockPanel>
 
                                     <!-- Where -->
-                                    <TextBlock Text="{Binding Location}" Style="{StaticResource MonoText}" FontSize="11.5"
+                                    <TextBlock Text="{Binding Finding.Location}" Style="{StaticResource MonoText}" FontSize="11.5"
                                                Foreground="{StaticResource TextMutedBrush}" Margin="0,6,0,0" />
-                                    <TextBlock Text="{Binding Evidence}" Style="{StaticResource MonoText}" FontSize="11.5"
+                                    <TextBlock Text="{Binding Finding.Evidence}" Style="{StaticResource MonoText}" FontSize="11.5"
                                                Foreground="{StaticResource TextDimBrush}" Margin="0,2,0,0" />
 
                                     <!-- Why it matters -->
-                                    <TextBlock Text="{Binding Description.En}" Style="{StaticResource MutedText}" FontSize="12.5"
+                                    <TextBlock Text="{Binding Finding.Description.En}" Style="{StaticResource MutedText}" FontSize="12.5"
                                                TextWrapping="Wrap" Margin="0,10,0,0" LineHeight="19" />
 
                                     <!-- How to fix: selectable so commands can be copied -->
@@ -83,13 +95,27 @@
                                         <StackPanel>
                                             <TextBlock Text="HOW TO FIX" Style="{StaticResource CaptionText}"
                                                        Foreground="{StaticResource CyanBrush}" />
-                                            <TextBox Text="{Binding Fix.En, Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap"
+                                            <TextBox Text="{Binding Finding.Fix.En, Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap"
                                                      Background="Transparent" BorderThickness="0" Padding="0" Margin="0,4,0,0"
                                                      Foreground="{StaticResource TextBrush}" FontFamily="{StaticResource UiFont}"
                                                      FontSize="12.5" SelectionBrush="{StaticResource BlueBrush}"
                                                      CaretBrush="Transparent" />
                                         </StackPanel>
                                     </Border>
+
+                                    <!-- Ignore / Restore -->
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+                                        <Button Content="Ignore this finding" Style="{StaticResource GhostButton}"
+                                                Height="32" FontSize="11.5"
+                                                Visibility="{Binding IsIgnored, Converter={StaticResource BoolToCollapsed}}"
+                                                Command="{Binding DataContext.IgnoreCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                CommandParameter="{Binding}" />
+                                        <Button Content="Restore" Style="{StaticResource GhostButton}"
+                                                Height="32" FontSize="11.5"
+                                                Visibility="{Binding IsIgnored, Converter={StaticResource BoolToVisible}}"
+                                                Command="{Binding DataContext.RestoreCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                CommandParameter="{Binding}" />
+                                    </StackPanel>
                                 </StackPanel>
                             </Border>
                         </DataTemplate>
