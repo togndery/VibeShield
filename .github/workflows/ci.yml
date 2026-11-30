@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore
+        run: dotnet restore VibeShield.slnx
+
+      - name: Build
+        run: dotnet build VibeShield.slnx --configuration Release --no-restore
+
+      - name: Test
+        run: dotnet test VibeShield.slnx --configuration Release --no-build --verbosity normal

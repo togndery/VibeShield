@@ -480,3 +480,8 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# Local marketing assets and demo media (not part of the OSS project)
+/ph/
+/sentinel-site/
+*.mp4
